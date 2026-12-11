@@ -74,10 +74,7 @@ jobs:
                 "https://api.github.com/search/repositories?q=${ENCODED_QUERY}&per_page=5")
             fi
 
-            FOUND_URL=$(printf '%s' "$API_RESP" \
-              | python3 -c 'import json, sys
-
-FOUND_URL=$(printf '%s' "$API_RESP" | python3 -c 'import json, sys; d = json.load(sys.stdin); print((d.get("items") or [{}])[0].get("clone_url", ""))')
+            FOUND_URL=$(printf '%s' "$API_RESP" | python3 -c 'import json, sys; d = json.load(sys.stdin); print((d.get("items") or [{}])[0].get("clone_url", ""))')
 
             if [ -z "$FOUND_URL" ]; then
               echo "[!] API arama sonucu bos dondu, ham cikti ozeti:"
@@ -172,4 +169,3 @@ FOUND_URL=$(printf '%s' "$API_RESP" | python3 -c 'import json, sys; d = json.loa
         with:
           name: Karinca-Hatti-Nihai-ROM
           path: /tmp/rom.zip
-
