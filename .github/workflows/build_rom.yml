@@ -76,12 +76,8 @@ jobs:
 
             FOUND_URL=$(printf '%s' "$API_RESP" \
               | python3 -c 'import json, sys
-try:
-    data = json.load(sys.stdin)
-    items = data.get("items") or []
-    print(items[0]["clone_url"] if items else "")
-except Exception:
-    print("")')
+
+FOUND_URL=$(printf '%s' "$API_RESP" | python3 -c 'import json, sys; d = json.load(sys.stdin); print((d.get("items") or [{}])[0].get("clone_url", ""))')
 
             if [ -z "$FOUND_URL" ]; then
               echo "[!] API arama sonucu bos dondu, ham cikti ozeti:"
@@ -176,3 +172,4 @@ except Exception:
         with:
           name: Karinca-Hatti-Nihai-ROM
           path: /tmp/rom.zip
+
